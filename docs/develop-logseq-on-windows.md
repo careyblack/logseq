@@ -2,6 +2,8 @@
 
 This is a guide on setting up Logseq development dependencies on Windows.  Once these dependencies are installed, you can follow the  [develop-logseq](develop-logseq.md) docs for build instructions.
 
+Logseq needs Node.js 22.20 or later and Java 21 or later. The winget and Chocolatey commands below install Node.js 24 and Java 21, the versions used in [build.yml](/.github/workflows/build.yml).
+
 ## [scoop](https://scoop.sh/)
 
 Scoop provides a `clojure.exe` shim which works in Command Prompt and Powershell windows.
@@ -19,10 +21,10 @@ Winget is a package manager installed by default on windows.
 
   ```
   winget install --id CoreyButler.NVMforWindows
-  nvm install 18
-  nvm use 18
+  nvm install 24
+  nvm use 24
   npm install -g pnpm
-  winget install --id Microsoft.OpenJDK.17
+  winget install --id Microsoft.OpenJDK.21
   winget install --id Microsoft.VisualStudio.2022.Community
   ```
 
@@ -36,11 +38,11 @@ Chocolatey installs Clojure as a PowerShell module and alias, and does not provi
 
 ```
 choco install nvm
-nvm install 18
-nvm use 18
+nvm install 24
+nvm use 24
 npm install -g pnpm
 choco install visualstudio2022community
-choco install javaruntime
+choco install temurin21
 choco install clojure
 ```
 
